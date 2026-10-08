@@ -48,7 +48,7 @@ import com.mhschmieder.jcommons.lang.Labeled;
 public enum BinaryConditionalOperator
         implements Indexed< BinaryConditionalOperator >,
                    Labeled< BinaryConditionalOperator > {
-    NONE( 0, "Ignore" ),
+    NONE( 0, "None" ),
     AND( 1, "AND" ),
     OR( 2, "OR" );
 
