@@ -30,8 +30,7 @@
  */
 package com.mhschmieder.jmath.statistics;
 
-import org.apache.commons.math3.stat.StatUtils;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.stat.StatUtils;
 
 import java.util.Arrays;
 
@@ -85,9 +84,9 @@ public final class Statistics {
         return y0;
     }
 
-    // TODO: Find the best way to switch to Apache Commons Math Median.
+    // TODO: Switch to org.hipparchus.stat.descriptive.rank.Median?
     public static double median( final double[] x ) {
-        double median = 0;
+        double median;
 
         if ( x.length < 1 ) {
             return 0.0d;
@@ -102,7 +101,7 @@ public final class Statistics {
 
         // Get the median. If an odd number of array elements, this is
         // trivially a query for the center element in the array.
-        final int medianIndex = ( int ) FastMath.round( 0.5d * out.length );
+        final int medianIndex = ( int ) StrictMath.round( 0.5d * out.length );
         if ( ( out.length % 2 ) == 0 ) {
             median = 0.5d * ( out[ medianIndex - 1 ] + out[ medianIndex ] );
         }
@@ -115,8 +114,8 @@ public final class Statistics {
 
     // This method calculates the locations of the specified percentiles p of
     // array x.
-    // NOTE: Apache Commons Math has a StatUtils class with percentile
-    // methods, but they only take a single percentile input value.
+    // NOTE: Hipparchus Statistics has a StatUtils class with percentile
+    //  methods, but they only take a single percentile input value.
     // TODO: See if we can call one of those methods inside a loop.
     public static double[] percentile( final double[] x,
                                        final double[] p ) {
@@ -128,7 +127,7 @@ public final class Statistics {
         final double min = StatUtils.min( x );
 
         // Get independent array for cumulative probability calculation.
-        final double dx = ( max - min ) / 99d;
+        final double dx = ( max - min ) / 99.0d;
         final double[] xval = new double[ 100 ];
         for ( int i = 0; i < xval.length; i++ ) {
             xval[ i ] = min + ( i * dx );
@@ -147,8 +146,8 @@ public final class Statistics {
 
     // This method calculates the cumulative probability curve of array x at
     // locations y.
-    // TODO: See if this can be replaced -- even inside a summation loop that
-    // is ours -- with something in Apache Commons Math Distribution package.
+    // TODO: See if this can be replaced -- even inside a summation loop that is
+    //  ours -- with something in Hipparchus's Distribution package.
     public static double[] cumulativeProbability( final double[] x,
                                                   final double[] y ) {
         // Sort into ascending order
@@ -219,6 +218,6 @@ public final class Statistics {
     // is the sequence length, so it is the best unbiased estimate of standard
     // deviation if the data set is sampled from a normal distribution.
     public static double standardDeviation( final double[] x ) {
-        return FastMath.sqrt( StatUtils.populationVariance( x ) );
+        return StrictMath.sqrt( StatUtils.populationVariance( x ) );
     }
 }

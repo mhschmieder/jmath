@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2020, 2027 Mark Schmieder. All rights reserved.
+ * Copyright (c) 2026, 2027 Mark Schmieder. All rights reserved.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,14 +21,21 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  *
- * This file is part of the jmath Library
+ * This file is part of the jmath library
  *
  * You should have received a copy of the MIT License along with the jmath
- * Library. If not, see <https://opensource.org/licenses/MIT>.
+ * library. If not, see <https://opensource.org/licenses/MIT>.
  *
  * Project: https://github.com/mhschmieder/jmath
  */
+package com.mhschmieder.jmath.util;
+
 /**
- * This package contains the jmath Library's highest-level classes.
+ * Container for the fractional and integer parts of a floating-point number.
+ * <p>
+ * Both parts are stored as double-precision numbers so that NaN and other
+ * special numbers can be retained in the split. Both can be used as ints.
  */
-package com.mhschmieder.jmath;
+public record ModfResult( double fractionalPart, double integerPart ) {
+
+}

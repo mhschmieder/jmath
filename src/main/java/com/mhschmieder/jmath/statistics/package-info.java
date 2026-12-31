@@ -30,6 +30,6 @@
  */
 /**
  * This package contains the jmath Library's classes relating to Statistics, in
- * most cases wrapping Apache Commons Math functionality.
+ * most cases wrapping Hipparchus's Statistics package.
  */
 package com.mhschmieder.jmath.statistics;

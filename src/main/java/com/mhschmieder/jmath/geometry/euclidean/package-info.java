@@ -30,6 +30,6 @@
  */
 /**
  * This package contains the jmath Library's classes relating to Euclidean
- * Geometry, in most cases wrapping Apache Commons Math functionality.
+ * Geometry, in most cases wrapping Hipparchus's geometry library.
  */
 package com.mhschmieder.jmath.geometry.euclidean;

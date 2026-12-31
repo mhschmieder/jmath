@@ -29,15 +29,18 @@
  * Project: https://github.com/mhschmieder/jmath
  */
 module jmath {
-    exports com.mhschmieder.jmath;
     exports com.mhschmieder.jmath.geometry.euclidean;
     exports com.mhschmieder.jmath.logic;
     exports com.mhschmieder.jmath.random;
     exports com.mhschmieder.jmath.statistics;
+    exports com.mhschmieder.jmath.util;
     requires commons.math3;
     requires jcommons;
     requires org.apache.commons.rng.api;
     requires org.apache.commons.rng.core;
     requires org.apache.commons.rng.sampling;
     requires org.apache.commons.rng.simple;
+    requires hipparchus.core;
+    requires hipparchus.geometry;
+    requires hipparchus.stat;
 }

@@ -30,20 +30,19 @@
  */
 package com.mhschmieder.jmath.geometry.euclidean;
 
-import com.mhschmieder.jmath.MathUtilities;
-import org.apache.commons.math3.geometry.euclidean.threed.Vector3D;
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
-import org.apache.commons.math3.util.FastMath;
+import com.mhschmieder.jmath.util.XMath;
+import org.hipparchus.geometry.euclidean.threed.Vector3D;
+import org.hipparchus.geometry.euclidean.twod.Vector2D;
 
 /**
- * Utility methods for math; primarily consisting of basic entity methods on
- * points and lines.
+ * Utility methods for Euclidean vector math; primarily consisting of basic
+ * entity methods on points and lines. This class wraps Hipparchus's Euclidean
+ * subpackage, which needs evaluation vs. a newer split-off library.
  */
 public class VectorUtilities {
 
     /**
-     * The default constructor is disabled, as this is a static utilities
-     * class.
+     * The default constructor is disabled, as this is a static utilities class.
      */
     private VectorUtilities() {
     }
@@ -114,8 +113,9 @@ public class VectorUtilities {
         return negatedPoint;
     }
 
-    public static Vector3D exchangeCoordinates( final Vector3D point3D,
-                                                final OrthogonalAxes orthogonalAxes ) {
+    public static Vector3D exchangeCoordinates(
+            final Vector3D point3D,
+            final OrthogonalAxes orthogonalAxes ) {
         Vector3D swappedPoint = Vector3D.ZERO;
 
         switch ( orthogonalAxes ) {
@@ -157,7 +157,7 @@ public class VectorUtilities {
                                    final double y2 ) {
         final double dx = x1 - x2;
         final double dy = y1 - y2;
-        return FastMath.hypot( dx, dy );
+        return StrictMath.hypot( dx, dy );
     }
 
     /**
@@ -178,7 +178,7 @@ public class VectorUtilities {
                                    final double py ) {
         final double dx = px - pt.getX();
         final double dy = py - pt.getY();
-        return FastMath.hypot( dx, dy );
+        return StrictMath.hypot( dx, dy );
     }
 
     /**
@@ -214,7 +214,7 @@ public class VectorUtilities {
                                      final double y2 ) {
         final double dx = x1 - x2;
         final double dy = y1 - y2;
-        return ( MathUtilities.sqr( dx ) + MathUtilities.sqr( dy ) );
+        return ( XMath.square( dx ) + XMath.square( dy ) );
     }
 
     /**
@@ -235,7 +235,7 @@ public class VectorUtilities {
                                      final double py ) {
         final double dx = px - point.getX();
         final double dy = py - point.getY();
-        return ( MathUtilities.sqr( dx ) + MathUtilities.sqr( dy ) );
+        return ( XMath.square( dx ) + XMath.square( dy ) );
     }
 
     /**
@@ -342,8 +342,9 @@ public class VectorUtilities {
         return 4;
     }
 
-    public static Vector2D projectToPlane( final Vector3D point3D,
-                                           final OrthogonalAxes orthogonalAxes ) {
+    public static Vector2D projectToPlane(
+            final Vector3D point3D,
+            final OrthogonalAxes orthogonalAxes ) {
         // Project a 3D point to a plane defined by an orthogonal axis pair.
         Vector2D projectedPoint = Vector2D.ZERO;
 
@@ -387,15 +388,13 @@ public class VectorUtilities {
                 break;
         }
 
-        final double axis1ValueRotated =
-                ( axis1Value * FastMath.cos( angleRadians ) ) - ( axis2Value
-                                                                  * FastMath.sin(
-                        angleRadians ) );
+        final double axis1ValueRotated
+                = ( axis1Value * StrictMath.cos( angleRadians ) )
+                  - ( axis2Value  * StrictMath.sin( angleRadians ) );
 
-        final double axis2ValueRotated =
-                ( axis1Value * FastMath.sin( angleRadians ) ) + ( axis2Value
-                                                                  * FastMath.cos(
-                        angleRadians ) );
+        final double axis2ValueRotated
+                = ( axis1Value * StrictMath.sin( angleRadians ) )
+                  + ( axis2Value * StrictMath.cos( angleRadians ) );
 
         Vector3D rotatedPoint = Vector3D.ZERO;
 
