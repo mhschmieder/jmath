@@ -42,6 +42,12 @@ import java.math.RoundingMode;
  */
 public final class XPrecision {
 
+    // Smallest relative spacing for doubles.
+    public static final double EPSILON_SMALL = 1.110_223_024_625_15e-16;
+
+    // Largest relative spacing for doubles.
+    public static final double EPSILON_LARGE = 2.220_446_049_250_3e-16;
+
     /**
      * The default constructor is disabled, as this is a static utilities class.
      */

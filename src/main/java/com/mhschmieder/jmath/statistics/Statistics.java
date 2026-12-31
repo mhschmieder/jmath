@@ -41,6 +41,19 @@ import java.util.Arrays;
 public final class Statistics {
 
     /**
+     * Goodman and Kruskal's Gamma (&gamma;) coefficients, used in Statistics.
+     */
+    public static final double[] GAMMA_COEFFICIENTS = {
+            1.000_000_000_190_015d,
+            76.180_091_729_471_46d,
+            -86.505_320_329_416_77d,
+            24.014_098_240_830_91d,
+            -1.231_739_572_450_155d,
+            0.120_865_097_386_617_9d,
+            -0.539_523_938_495_3e-5
+    };
+
+    /**
      * The default constructor is disabled, as this is a static utilities
      * class.
      */

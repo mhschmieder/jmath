@@ -39,6 +39,13 @@ import org.hipparchus.complex.Complex;
 public final class XComplex {
 
     /**
+     * Constant representing <i><b>i</b></i>, the square root of -1.
+     * <p>
+     * For electrical engineers, who use the "J" terminology instead of "I".
+     */
+    public static final Complex J = Complex.I;
+
+    /**
      * The default constructor is disabled, as this is a static utilities class.
      */
     private XComplex() {

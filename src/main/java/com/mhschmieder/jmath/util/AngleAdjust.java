@@ -31,18 +31,18 @@
 package com.mhschmieder.jmath.util;
 
 /**
- * General methods for managing angles, such as dealing with 360 degree
+ * General methods for adjusting angles, such as dealing with 360 degree
  * periodicity and normalization. As such actions are not specific to
  * trigonometry or world coordinates, and are not considered part of Euclidean
  * geometry, they are given a dedicated utility class meant to provide common
  * necessary angle handling that isn't part of {@link StrictMath}.
  */
-public final class AngleManagement {
+public final class AngleAdjust {
 
     /**
      * The default constructor is disabled, as this is a static utilities class.
      */
-    private AngleManagement() {
+    private AngleAdjust() {
     }
 
     /**

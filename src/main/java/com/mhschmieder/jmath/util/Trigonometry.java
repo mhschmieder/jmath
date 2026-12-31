@@ -39,6 +39,17 @@ package com.mhschmieder.jmath.util;
  */
 public final class Trigonometry {
 
+    // Trigonometric constants.
+    public static final double HALF_PI = 0.5d * StrictMath.PI;
+    public static final double TWO_PI = StrictMath.TAU;
+    public static final double THREE_PI = 3.0d * StrictMath.PI;
+    public static final double FOUR_PI = 4.0d * StrictMath.PI;
+    public static final double FIVE_PI = 5.0d * StrictMath.PI;
+    public static final double SIX_PI = 6.0d * StrictMath.PI;
+    public static final double SEVEN_PI = 7.0d * StrictMath.PI;
+    public static final double EIGHT_PI = 8.0d * StrictMath.PI;
+    public static final double SQRT_TAU = StrictMath.sqrt( StrictMath.TAU );
+
     /**
      * The default constructor is disabled, as this is a static utilities class.
      */

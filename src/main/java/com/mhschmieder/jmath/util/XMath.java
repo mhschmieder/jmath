@@ -39,6 +39,56 @@ package com.mhschmieder.jmath.util;
 public final class XMath {
 
     /**
+     * Euler's constant, usually denoted by Gamma (&gamma;).
+     */
+    public static final double EULERS_CONSTANT = 0.577_215_664_901_532_86d;
+
+    // For use in calculating log base 2. An ln(x) times this is a log base 2.
+    public static final double LN2 = StrictMath.log( 2.0d );
+    public static final double LN2_SCALE = 1.0d / LN2;
+
+    // For use in calculating log base 10. An ln(x) times this is a log base 10.
+    public static final double LN10 = StrictMath.log( 10.0d );
+    public static final double LN10_SCALE = 1.0d / LN10;
+
+    // Common ratios, cached for efficiency.
+    // NOTE: Redundant ratios are provided for equation clarity.
+    public static final double ONE_HALF = 0.5d;
+    public static final double FOUR_EIGHTHS = ONE_HALF;
+    public static final double THREE_SIXTHS = ONE_HALF;
+    public static final double TWO_FOURTHS = ONE_HALF;
+    public static final double ONE_THIRD = 1.0d / 3.0d;
+    public static final double THREE_NINTHS = ONE_THIRD;
+    public static final double TWO_SIXTHS = ONE_THIRD;
+    public static final double ONE_FOURTH = 0.25d;
+    public static final double TWO_EIGHTHS = ONE_FOURTH;
+    public static final double ONE_FIFTH = 0.2d;
+    public static final double ONE_SIXTH = 1.0d / 6.0d;
+    public static final double ONE_SEVENTH = 1.0d / 7.0d;
+    public static final double ONE_EIGHTH = 0.125d;
+    public static final double SEVEN_EIGHTHS = 7.0d * ONE_EIGHTH;
+    public static final double FIVE_EIGHTHS = 5.0d * ONE_EIGHTH;
+    public static final double THREE_EIGHTHS = 3.0d * ONE_EIGHTH;
+    public static final double ONE_NINTH = 1.0d / 9.0d;
+    public static final double ONE_ELEVENTH = 1.0d / 11.0d;
+    public static final double ONE_TWELFTH = 1.0d / 12.0d;
+    public static final double TWO_HALVES = 1.0d;
+    public static final double TWO_THIRDS = 2.0d / 3.0d;
+    public static final double TWO_FIFTHS = 0.4d;
+    public static final double TWO_SEVENTHS = 2.0d / 7.0d;
+    public static final double TWO_NINTHS = 2.0d / 9.0d;
+    public static final double THREE_HALVES = 1.5d;
+    public static final double THREE_THIRDS = 1.0d;
+    public static final double THREE_FOURTHS = 0.75d;
+    public static final double SIX_EIGHTHS = THREE_FOURTHS;
+    public static final double THREE_FIFTHS = 0.6d;
+    public static final double THREE_SEVENTHS = 3.0d / 7.0d;
+
+    // Common square roots, cached for efficiency.
+    public static final double SQRT_TWO = StrictMath.sqrt( 2.0d );
+    public static final double SQRT_THREE = StrictMath.sqrt( 3.0d );
+
+    /**
      * The default constructor is disabled, as this is a static utilities class.
      */
     private XMath() {
@@ -93,7 +143,7 @@ public final class XMath {
      * @return the base 2 logarithmic value of the input parameter, as a double
      */
     public static double log2( final double x ) {
-        return StrictMath.log( x ) * MathConstants.LN2_SCALE;
+        return StrictMath.log( x ) * LN2_SCALE;
     }
 
     /**
