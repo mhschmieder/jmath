@@ -34,7 +34,6 @@ module jmath {
     exports com.mhschmieder.jmath.random;
     exports com.mhschmieder.jmath.statistics;
     exports com.mhschmieder.jmath.util;
-    requires commons.math3;
     requires jcommons;
     requires org.apache.commons.rng.api;
     requires org.apache.commons.rng.core;

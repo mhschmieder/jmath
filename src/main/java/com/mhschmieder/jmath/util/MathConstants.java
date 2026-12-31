@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.jmath.util;
 
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 /**
  * Container for mathematical constants.
@@ -42,16 +42,21 @@ public final class MathConstants {
      * electrical engineers, who use the "J" terminology instead of "I").
      */
     public static final Complex J = Complex.I;
+
     // For use in calculating log base 2. An ln(x) times this is a log base 2.
     public static final double LN2 = StrictMath.log( 2.0d );
     public static final double LN2_SCALE = 1.0d / LN2;
+
     // For use in calculating log base 10. An ln(x) times this is a log base 10.
     public static final double LN10 = StrictMath.log( 10.0d );
     public static final double LN10_SCALE = 1.0d / LN10;
+
     // Smallest relative spacing for doubles.
-    public static final double EPSILON_SMALL = 1.11022302462515e-16;
+    public static final double EPSILON_SMALL = 1.110_223_024_625_15e-16;
+
     // Largest relative spacing for doubles.
-    public static final double EPSILON_LARGE = 2.2204460492503e-16;
+    public static final double EPSILON_LARGE = 2.220_446_049_250_3e-16;
+
     // Common ratios, cached for efficiency.
     // NOTE: Redundant ratios are provided for equation clarity.
     public static final double ONE_HALF = 0.5d;
@@ -84,35 +89,38 @@ public final class MathConstants {
     public static final double FIVE_EIGHTHS = 5.0d * ONE_EIGHTH;
     public static final double SIX_EIGHTHS = THREE_FOURTHS;
     public static final double SEVEN_EIGHTHS = 7.0d * ONE_EIGHTH;
+
     // Common square roots, cached for efficiency.
     public static final double SQRT_TWO = StrictMath.sqrt( 2.0d );
     public static final double SQRT_THREE = StrictMath.sqrt( 3.0d );
+
     // Euler's constant.
-    public static final double EULERS_CONSTANT = 0.57721566490153286d;
+    public static final double EULERS_CONSTANT = 0.577_215_664_901_532_86d;
+
     // Trigonometric constants.
     public static final double HALF_PI = 0.5d * StrictMath.PI;
-    public static final double TWO_PI = 2.0d * StrictMath.PI;
+    public static final double TWO_PI = StrictMath.TAU;
     public static final double THREE_PI = 3.0d * StrictMath.PI;
     public static final double FOUR_PI = 4.0d * StrictMath.PI;
     public static final double FIVE_PI = 5.0d * StrictMath.PI;
     public static final double SIX_PI = 6.0d * StrictMath.PI;
     public static final double SEVEN_PI = 7.0d * StrictMath.PI;
     public static final double EIGHT_PI = 8.0d * StrictMath.PI;
-    public static final double SQRT_TWO_PI = StrictMath.sqrt( TWO_PI );
+    public static final double SQRT_TAU = StrictMath.sqrt( StrictMath.TAU );
+
     // Gamma coefficients.
     public static final double[] GAMMA_COEFFICIENTS = {
-            1.000000000190015d,
-            76.18009172947146d,
-            -86.50532032941677d,
-            24.01409824083091d,
-            -1.231739572450155d,
-            0.1208650973866179d,
-            -0.5395239384953e-5
+            1.000_000_000_190_015d,
+            76.180_091_729_471_46d,
+            -86.505_320_329_416_77d,
+            24.014_098_240_830_91d,
+            -1.231_739_572_450_155d,
+            0.120_865_097_386_617_9d,
+            -0.539_523_938_495_3e-5
     };
 
     /**
-     * The default constructor is disabled, as this is a static constants
-     * class.
+     * The default constructor is disabled, as this is a static constants class.
      */
     private MathConstants() {
     }
