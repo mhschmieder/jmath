@@ -47,8 +47,7 @@ import java.util.List;
 public class CumulativeProduct {
 
     /**
-     * The default constructor is disabled, as this is a static utilities
-     * class.
+     * The default constructor is disabled, as this is a static utilities class.
      */
     private CumulativeProduct() {
     }
