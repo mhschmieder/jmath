@@ -36,11 +36,13 @@ import org.apache.commons.rng.sampling.distribution.BoxMullerNormalizedGaussianS
 import org.apache.commons.rng.sampling.distribution.SharedStateContinuousSampler;
 
 import java.util.Collection;
-import java.util.Random;
 
 /**
  * A manager for random numbers, whether using its static singleton random
  * provider instance or calling its methods that accept a preconstructed one.
+ * <p>
+ * This could arguably be called sa management class as it only has static
+ * utility methods, but as it also has a stateful variable, it is a manager.
  */
 public final class RandomNumberManager {
 
@@ -119,9 +121,10 @@ public final class RandomNumberManager {
      * For this overload of {@code getRandomIndex()}, the collection size is
      * passed in and can be from Collection.size() or from static array length.
      * <p>
-     * NOTE: The call to {@code nextInt()} on {@link Random} applies the passed
-     * argument as an exclusive bound rather than an inclusive bound, so there
-     * is no need to subtract one from the collection's size.
+     * NOTE: The call to {@code nextInt()} on {@link UniformRandomProvider}
+     *  applies the passed argument as an exclusive bound rather than an
+     *  inclusive bound, so there is no need to subtract one from the
+     *  collection's size.
      *
      * @param pRandomProvider the Random instance to query for next random
      *                        integer

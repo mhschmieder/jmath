@@ -37,12 +37,12 @@ package com.mhschmieder.jmath.util;
  * geometry, they are given a dedicated utility class meant to provide common
  * necessary angle handling that isn't part of {@link StrictMath}.
  */
-public final class AngleManager {
+public final class AngleManagement {
 
     /**
      * The default constructor is disabled, as this is a static utilities class.
      */
-    private AngleManager() {
+    private AngleManagement() {
     }
 
     /**
