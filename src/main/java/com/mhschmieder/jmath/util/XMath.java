@@ -45,43 +45,45 @@ public final class XMath {
     }
 
     /**
-     * Returns the simple square of an integer.
+     * Returns the edge-case-aware square of an int, using StrictMath.pow().
      *
      * @param x the integer to square
      * @return the simple square of an integer
      */
     public static int square( final int x ) {
-        return x * x;
+        return StrictMath.powExact( x, 2 );
     }
 
     /**
-     * Returns the simple square of a long.
+     * Returns the edge-case-aware square of a long, using StrictMath.pow().
      *
      * @param x the long integer to square
      * @return the simple square of a long
      */
     public static long square( final long x ) {
-        return x * x;
+        return StrictMath.powExact( x, 2 );
     }
 
     /**
-     * Returns the simple square of a float.
+     * Returns the edge-case-aware square of a float, using StrictMath.pow().
+     * <p>
+     * NOTE: This method must up-scale the returned value to avoid overflow.
      *
      * @param x the single-precision number to square
      * @return the simple square of a float
      */
-    public static float square( final float x ) {
-        return x * x;
+    public static double square( final float x ) {
+        return StrictMath.pow( x, 2 );
     }
 
     /**
-     * Returns the simple square of a double.
+     * Returns the edge-case-aware square of a double, using StrictMath.pow().
      *
      * @param x the double-precision number to square
      * @return the simple square of a double
      */
     public static double square( final double x ) {
-        return x * x;
+        return StrictMath.pow( x, 2 );
     }
 
     /**
@@ -129,13 +131,17 @@ public final class XMath {
 
     /**
      * Returns the provided number rounded up to the nearest power of ten (times
-     * 1, 2, or 5). If the provided value is not strictly positive, returns NaN.
+     * 1, 2, or 5). If the provided value is not strictly positive, returns the
+     * value unchanged.
      * <p>
      * NOTE: This is a fairly generic implementation for simplicity and a
      *  certain degree of automation, meant to complement existing methods in
      *  {@link StrictMath}. If you need more control, use the methods in this
      *  library's {@link XPrecision} class, which wrap the ones from Hipparchus.
-     * </p>
+     * <p>
+     * TODO: Review this method, especially for how it handles zero and negative
+     *  values, as this was borrowed from an older third-party library and it
+     *  doesn't seem very useful compared to what is in {@link XPrecision}.
      *
      * @param val the value to round up
      * @return the provided number rounded up to the nearest power of ten
