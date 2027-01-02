@@ -56,10 +56,11 @@ public enum FacingDirection
         abbreviation = pAbbreviation;
     }
 
-    public static FacingDirection canonicalValueOf( final String canonicalFacingDirection ) {
+    public static FacingDirection canonicalValueOf(
+            final String canonicalFacingDirection ) {
         return ( canonicalFacingDirection != null )
                ?
-               valueOf( canonicalFacingDirection.toUpperCase( Locale.ENGLISH ) )
+               valueOf( canonicalFacingDirection.toUpperCase( Locale.ROOT ) )
                : defaultValue();
     }
 
@@ -80,7 +81,7 @@ public enum FacingDirection
     }
 
     public final String toCanonicalString() {
-        return toString().toLowerCase( Locale.ENGLISH );
+        return toString().toLowerCase( Locale.ROOT );
     }
 
     @Override

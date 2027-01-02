@@ -57,9 +57,10 @@ public enum Orientation
         abbreviation = pAbbreviation;
     }
 
-    public static Orientation canonicalValueOf( final String canonicalOrientation ) {
+    public static Orientation canonicalValueOf(
+            final String canonicalOrientation ) {
         return ( canonicalOrientation != null )
-               ? valueOf( canonicalOrientation.toUpperCase( Locale.ENGLISH ) )
+               ? valueOf( canonicalOrientation.toUpperCase( Locale.ROOT ) )
                : defaultValue();
     }
 
@@ -80,7 +81,7 @@ public enum Orientation
     }
 
     public final String toCanonicalString() {
-        return toString().toLowerCase( Locale.ENGLISH );
+        return toString().toLowerCase( Locale.ROOT );
     }
 
     @Override
